@@ -9,7 +9,7 @@ import {clerkMiddleware} from '@clerk/express';
 import { inngest, functions } from "./lib/inngest.js";
 
 import chatRoutes from "./routes/chatRoutes.js";
-
+import sessionRoutes from "./routes/sessionRoute.js";
 const app = express()
 
 // console.log(ENV.PORT);
@@ -22,11 +22,12 @@ app.use(clerkMiddleware()) //this adds auth field to req object: req.auth()
 app.use("/api/inngest",serve({client:inngest,functions}));
 
 app.use("/api/chat",chatRoutes);
+app.use("/api/sessions",sessionRoutes);
+
 
 app.get("/health",(req,res)=>{
 res.status(200).json({msg:"api is running"})
 })
-
 
 
 const startServer = async () => {
